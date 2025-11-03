@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>7/12 Ice Cream Parlour and Cake Shop | Desserts & Savory Cafe Treats</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Configure Tailwind Colors & Font -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        // Deep Brown (Like Dark Chocolate)
+                        'primary-dark': '#3e2723', 
+                        // Amber/Gold (Accent)
+                        'secondary-gold': '#ffb300', 
+                        // Creamy White
+                        'cream': '#fffde7', 
+                        // Sticker Red
+                        'deep-red': '#b71c1c', 
+                        // Ice Cream Pink/Blue
+                        'ice-cream-pink': '#fbcfe8', 
+                        'cake-blue': '#bfdbfe',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                }
+            }
+        }
+
+        // Simple function to handle form submission and show a confirmation message
+        function handleFormSubmit(event) {
+            event.preventDefault();
+            const form = event.target;
+            const messageBox = document.getElementById('form-message');
+            
+            // In a real application, you would send this data to a backend server.
+            console.log('Form Submitted!', {
+                name: form.name.value,
+                email: form.email.value,
+                type: form.inquiryType.value,
+                details: form.details.value
+            });
+
+            // Show confirmation message
+            messageBox.textContent = 'Thank you! Your inquiry has been sent. We will contact you shortly.';
+            messageBox.classList.remove('hidden');
+            messageBox.classList.add('bg-green-100', 'text-green-800');
+            form.reset();
+
+            // Hide message after 5 seconds
+            setTimeout(() => {
+                messageBox.classList.add('hidden');
+            }, 5000);
+        }
+    </script>
+    <style>
+        /* Custom styles for aesthetic elements */
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f7f7f7;
+        }
+        .hero-bg {
+            /* Using a richer background image placeholder that suggests both cafe and dessert */
+            background-image: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('https://placehold.co/1200x600/3e2723/fffde7?text=The+Sweetest+Spot+in+Ambad');
+            background-size: cover;
+            background-position: center;
+        }
+        .sticker-badge {
+            /* Gold pulse animation for highlights */
+            animation: pulse-border 2s infinite;
+        }
+        @keyframes pulse-border {
+            0% { box-shadow: 0 0 0 0 rgba(255, 179, 0, 0.7); }
+            70% { box-shadow: 0 0 0 10px rgba(255, 179, 0, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(255, 179, 0, 0); }
+        }
+    </style>
+</head>
+<body class="text-primary-dark">
+
+    <!-- Navbar -->
+    <nav class="sticky top-0 z-50 bg-primary-dark shadow-lg">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16 items-center">
+                <a href="#" class="text-xl md:text-2xl font-bold text-cream tracking-wider">7/12 Ice Cream & Cakes</a>
+                <div class="flex space-x-4">
+                    <a href="#desserts" class="text-cream hover:text-secondary-gold transition duration-150 hidden sm:block font-medium">Desserts</a>
+                    <a href="#cafe" class="text-cream hover:text-secondary-gold transition duration-150 hidden sm:block font-medium">Cafe Bites</a>
+                    <a href="#specialties" class="text-cream hover:text-secondary-gold transition duration-150 hidden sm:block font-medium">Momo Menu</a>
+                    <a href="#contact" class="text-cream hover:text-secondary-gold transition duration-150 hidden sm:block font-medium">Contact</a>
+                </div>
+                <a href="tel:+919309751587" class="bg-secondary-gold text-primary-dark font-semibold py-1.5 px-4 rounded-full hover:bg-cream transition duration-150 transform hover:scale-105">
+                    Order Now
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="hero-bg text-cream text-center py-20 md:py-36 rounded-b-2xl shadow-xl">
+        <div class="max-w-4xl mx-auto px-4">
+            <h1 class="text-6xl md:text-8xl font-extrabold mb-2 drop-shadow-lg" style="font-family: serif;">7/12</h1>
+            <h2 class="text-3xl md:text-5xl font-light tracking-widest mb-6">Ice Cream Parlour & Cake Shop</h2>
+            <p class="text-xl md:text-2xl font-medium mb-8 max-w-2xl mx-auto">
+                The sweetest destination in Ambad. Indulge in our decadent cakes and creamy ice creams, or grab a savory bite from our cafe menu!
+            </p>
+            <a href="#menu" class="bg-secondary-gold text-primary-dark text-lg font-bold py-3 px-8 rounded-full shadow-lg hover:shadow-xl hover:bg-cream transition duration-300 transform hover:scale-105 inline-block">
+                View Full Menu
+            </a>
+        </div>
+    </header>
+
+    <!-- Sticker Bar (Queries/Promotions) -->
+    <section class="py-6 bg-cream shadow-inner">
+        <div class="max-w-7xl mx-auto px-4 flex flex-wrap justify-center gap-4">
+            <div class="bg-deep-red text-cream text-sm font-bold px-4 py-2 rounded-full shadow-md transform -rotate-1 hover:rotate-0 transition duration-300">
+                #SweetTreats
+            </div>
+            <div class="bg-secondary-gold text-primary-dark text-sm font-bold px-4 py-2 rounded-full shadow-md transform rotate-2 hover:rotate-0 transition duration-300">
+                Freshly Baked Cakes DAILY!
+            </div>
+            <div class="bg-primary-dark text-cream text-sm font-bold px-4 py-2 rounded-full shadow-md transform -rotate-2 hover:rotate-0 transition duration-300">
+                Try Our Famous Tandoori Momos!
+            </div>
+        </div>
+    </section>
+
+    <!-- Menu Highlights Section -->
+    <section id="menu" class="py-16 bg-white">
+        <div class="max-w-7xl mx-auto px-4">
+            <h3 class="text-4xl font-extrabold text-center mb-12 text-primary-dark">Menu Highlights: Sweet & Savory</h3>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                
+                <!-- Highlight 1: The Ice Cream Parlour (Primary Focus) -->
+                <div id="desserts" class="bg-ice-cream-pink p-6 rounded-xl shadow-xl hover:shadow-2xl transition duration-300 border-b-4 border-pink-600">
+                    <div class="text-5xl mb-4 text-pink-600">🍦</div>
+                    <h4 class="text-2xl font-bold mb-2 text-primary-dark">Creamiest Ice Creams</h4>
+                    <p class="text-gray-700 mb-4 font-medium">Indulge in our classic cones, signature scoops, and refreshing cold coffee.</p>
+                    <ul class="list-disc list-inside text-sm text-gray-800 space-y-1 ml-4">
+                        <li>Exotic Flavors & Sundaes</li>
+                        <li>Thick Shakes & Kulfi</li>
+                        <li>**Must Try:** Signature Cold Coffee</li>
+                    </ul>
+                    <a href="#contact" class="mt-4 inline-block text-pink-600 hover:text-pink-800 font-semibold text-sm">Inquire about catering →</a>
+                </div>
+
+                <!-- Highlight 2: The Cake Shop (Primary Focus) -->
+                <div class="bg-cake-blue p-6 rounded-xl shadow-xl hover:shadow-2xl transition duration-300 border-b-4 border-blue-600">
+                    <div class="text-5xl mb-4 text-blue-600">🎂</div>
+                    <h4 class="text-2xl font-bold mb-2 text-primary-dark">Decadent Cake Shop</h4>
+                    <p class="text-gray-700 mb-4 font-medium">Freshly baked, customizable cakes and delicious individual pastries for a treat.</p>
+                    <ul class="list-disc list-inside text-sm text-gray-800 space-y-1 ml-4">
+                        <li>Custom Photo & Theme Cakes</li>
+                        <li>Black Forest & Red Velvet</li>
+                        <li>Pastries & Swiss Rolls</li>
+                    </ul>
+                    <a href="#contact" class="mt-4 inline-block text-blue-600 hover:text-blue-800 font-semibold text-sm">Order a Custom Cake →</a>
+                </div>
+
+                <!-- Highlight 3: The Cafe Bites (Secondary Focus) -->
+                <div id="cafe" class="bg-green-50 p-6 rounded-xl shadow-xl hover:shadow-2xl transition duration-300 border-b-4 border-green-600">
+                    <div class="text-5xl mb-4 text-green-600">🍔</div>
+                    <h4 class="text-2xl font-bold mb-2 text-primary-dark">Hot Cafe Savories</h4>
+                    <p class="text-gray-700 mb-4 font-medium">The perfect savory counterpoint: hot and delicious cafe snacks prepared fresh.</p>
+                    <ul class="list-disc list-inside text-sm text-gray-800 space-y-1 ml-4">
+                        <li>**PIZZA** & Loaded **BURGERS**</li>
+                        <li>Fried, Steam, & **Tandoori MOMOS**</li>
+                        <li>Cheese Sandwich & Spring Potato</li>
+                    </ul>
+                    <a href="#specialties" class="mt-4 inline-block text-green-600 hover:text-green-800 font-semibold text-sm">View Momo Varieties →</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Savory Specialties Section (New) -->
+    <section id="specialties" class="py-16 bg-cream">
+        <div class="max-w-4xl mx-auto px-4 text-center">
+            <h3 class="text-4xl font-extrabold mb-4 text-primary-dark">Our Savory Specialty: The 3 Types of Momos!</h3>
+            <p class="text-xl text-gray-600 mb-8 max-w-2xl mx-auto">From light and healthy to crispy and smoky—we have a Momo for every taste.</p>
+            
+            <div class="grid md:grid-cols-3 gap-6">
+                <!-- Momo Type 1: Steam Momos -->
+                <div class="p-4 bg-white rounded-xl shadow-lg hover:shadow-xl transition duration-300 border-b-4 border-yellow-500">
+                    <div class="text-4xl mb-3">🥟</div>
+                    <h4 class="text-xl font-bold mb-2 text-primary-dark">Steam Momos</h4>
+                    <p class="text-gray-700 text-sm">The classic, authentic style. Healthy, juicy, and served with our spicy chili dip.</p>
+                </div>
+
+                <!-- Momo Type 2: Fried Momos -->
+                <div class="p-4 bg-white rounded-xl shadow-lg hover:shadow-xl transition duration-300 border-b-4 border-orange-500">
+                    <div class="text-4xl mb-3">🔥</div>
+                    <h4 class="text-xl font-bold mb-2 text-primary-dark">Fried Momos</h4>
+                    <p class="text-gray-700 text-sm">Crispy golden perfection. Deep-fried for a satisfying crunch in every bite.</p>
+                </div>
+
+                <!-- Momo Type 3: Tandoori Momos -->
+                <div class="p-4 bg-white rounded-xl shadow-lg hover:shadow-xl transition duration-300 border-b-4 border-red-500">
+                    <div class="text-4xl mb-3">🌶️</div>
+                    <h4 class="text-xl font-bold mb-2 text-primary-dark">Tandoori Momos</h4>
+                    <p class="text-gray-700 text-sm">Our famous specialty! Marinated and cooked in the tandoor for a smoky, spicy flavor.</p>
+                </div>
+            </div>
+
+            <a href="#contact" class="inline-block bg-primary-dark text-cream font-semibold py-3 px-8 rounded-full mt-10 hover:bg-secondary-gold hover:text-primary-dark transition duration-300 transform hover:scale-105">
+                Place a Bulk Order
+            </a>
+
+        </div>
+    </section>
+
+    <!-- Contact & Custom Order Form Section (New) -->
+    <section id="contact" class="py-16 bg-white">
+        <div class="max-w-3xl mx-auto px-4">
+            <h3 class="text-4xl font-extrabold text-center mb-4 text-primary-dark">Custom Orders & Inquiries</h3>
+            <p class="text-xl text-gray-600 text-center mb-8">Need a custom cake or catering for an event? Send us the details!</p>
+            
+            <div id="form-message" class="hidden p-3 mb-4 rounded-lg font-bold text-center transition duration-300"></div>
+
+            <form onsubmit="handleFormSubmit(event)" class="bg-gray-50 p-6 rounded-xl shadow-xl border border-gray-200">
+                <div class="mb-4">
+                    <label for="name" class="block text-sm font-medium text-gray-700 mb-1">Your Name</label>
+                    <input type="text" id="name" name="name" required class="w-full p-3 border border-gray-300 rounded-lg focus:ring-secondary-gold focus:border-secondary-gold transition duration-150">
+                </div>
+                <div class="mb-4">
+                    <label for="email" class="block text-sm font-medium text-gray-700 mb-1">Your Email or Phone</label>
+                    <input type="text" id="email" name="email" required class="w-full p-3 border border-gray-300 rounded-lg focus:ring-secondary-gold focus:border-secondary-gold transition duration-150">
+                </div>
+                <div class="mb-4">
+                    <label for="inquiryType" class="block text-sm font-medium text-gray-700 mb-1">Type of Inquiry</label>
+                    <select id="inquiryType" name="inquiryType" required class="w-full p-3 border border-gray-300 rounded-lg focus:ring-secondary-gold focus:border-secondary-gold transition duration-150 bg-white">
+                        <option value="">Select one...</option>
+                        <option value="custom_cake">Custom Cake Order</option>
+                        <option value="catering">Event Catering (Momos, Pizza, etc.)</option>
+                        <option value="feedback">General Feedback/Query</option>
+                    </select>
+                </div>
+                <div class="mb-6">
+                    <label for="details" class="block text-sm font-medium text-gray-700 mb-1">Details (e.g., Cake Flavor, Date Needed)</label>
+                    <textarea id="details" name="details" rows="4" required class="w-full p-3 border border-gray-300 rounded-lg focus:ring-secondary-gold focus:border-secondary-gold transition duration-150"></textarea>
+                </div>
+                <button type="submit" class="w-full bg-secondary-gold text-primary-dark font-bold py-3 rounded-full shadow-lg hover:bg-cream transition duration-300 transform hover:scale-[1.01]">
+                    Submit Inquiry
+                </button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Location & Directions Section -->
+    <section id="location" class="py-16 bg-cream">
+        <div class="max-w-7xl mx-auto px-4 text-center">
+            <h3 class="text-4xl font-extrabold mb-4 text-primary-dark">Find Your Next Craving</h3>
+            <p class="text-xl text-gray-600 mb-8">Visit us for a truly satisfying experience.</p>
+            
+            <div class="max-w-md mx-auto p-6 bg-white rounded-xl shadow-2xl border border-gray-200">
+                <h4 class="text-2xl font-bold text-secondary-gold mb-2">Our Address</h4>
+                <p class="text-lg font-medium mb-4">
+                    **Pachod Road Corner**,<br> Ambad, 431204
+                </p>
+                <!-- Google Maps Link (Please replace the placeholder link) -->
+                <a href="https://maps.app.goo.gl/YourGoogleMapsLinkHere" target="_blank" class="sticker-badge inline-flex items-center bg-deep-red text-white font-bold py-3 px-6 rounded-full shadow-xl hover:bg-red-700 transition duration-300 text-sm uppercase">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-5 h-5 mr-2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z" />
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1 1 15 0Z" />
+                    </svg>
+                    Get Directions (Ambad)
+                </a>
+                <p class="mt-6 text-sm text-gray-500">For Quick Orders or Assistance, Contact:</p>
+                <a href="tel:+919309751587" class="text-primary-dark text-xl font-extrabold hover:text-secondary-gold transition duration-150 transform hover:scale-105 inline-block mt-1">
+                    +91 93097 51587
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-primary-dark text-cream py-8 rounded-t-2xl">
+        <div class="max-w-7xl mx-auto px-4 text-center">
+            <p class="mb-2">&copy; 2024 7/12 Ice Cream Parlour & Cake Shop. All rights reserved.</p>
+            <p class="text-sm text-gray-400">The Sweetest Spot in Ambad, Maharashtra.</p>
+        </div>
+    </footer>
+
+</body>
+</html>
+
